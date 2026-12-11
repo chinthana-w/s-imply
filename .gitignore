@@ -210,13 +210,25 @@ marimo/_lsp/
 __marimo__/
 
 # user
-data/
+# Root dataset directory only. A bare "data/" pattern also ignores src/ml/data.
+# Keep the tiny ISCAS85 c17 netlist so tests and the README example can run.
+/data/*
+!/data/bench/
+/data/bench/*
+!/data/bench/ISCAS85/
+/data/bench/ISCAS85/*
+!/data/bench/ISCAS85/c17.bench
 checkpoints/
 *.pth
 temp_bench/
 
 # Repo-local third-party tools (recreated by their setup scripts)
 tools/atalanta/
+third_party/
+
+# Generated per-circuit caches
+**/.deepgate_cache/
+**/.reconv_cache/
 
 # claude
 .claude/.nfs*

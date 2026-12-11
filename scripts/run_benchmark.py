@@ -92,7 +92,10 @@ def main():
         f for f in os.listdir(args.bench_dir) if f.endswith(".bench")
     )
 
-    header = f"{'Circuit':<12} {'Faults':>6}  {'Vanilla%':>8}  {'AI%':>8}  {'BT-Van':>8}  {'BT-AI':>8}  {'T-Van(s)':>9}  {'T-AI(s)':>8}"
+    header = (
+        f"{'Circuit':<12} {'Faults':>6}  {'Vanilla%':>8}  {'AI%':>8}  "
+        f"{'BT-Van':>8}  {'BT-AI':>8}  {'T-Van(s)':>9}  {'T-AI(s)':>8}"
+    )
     print(header)
     print("-" * len(header))
 

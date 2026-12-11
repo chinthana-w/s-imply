@@ -9,7 +9,10 @@ Always use the `deepgate` conda environment:
 conda activate deepgate
 ```
 
-DeepGate (the GNN embedding model) is loaded dynamically from `/home/local1/vicky/python-deepgate` via `sys.path`. This dependency is required for embedding extraction but falls back gracefully where dummy embeddings suffice.
+DeepGate (the GNN embedding model) is loaded from `DEEPGATE_PATH` or
+`DEEPGATE_ROOT` (or `third_party/python-deepgate`) via `sys.path`. This
+dependency is required for real embedding extraction but falls back to zero
+embeddings when the checkout is missing. See `src/ml/data/embedding.py`.
 
 ## Code Quality
 
@@ -42,17 +45,17 @@ python -m pytest tests/test_ai_podem.py -v
 
 **Data preparation (build shards from raw pickle dataset):**
 ```bash
-python -m src.ml.core.dataset \
-    --input /home/local1/cache-cw/reconv_dataset.pkl \
-    --out /home/local1/cache-cw/processed_reconv/ \
+python -m src.ml.core.dataset preprocess \
+    --input data/reconv_dataset.pkl \
+    --out data/processed_reconv/ \
     --max_len 50
 ```
 
 **Supervised training:**
 ```bash
 python -m src.ml.train train \
-    --dataset /home/local1/cache-cw/reconv_dataset.pkl \
-    --processed-dir /home/local1/cache-cw/processed_reconv/ \
+    --dataset data/reconv_dataset.pkl \
+    --processed-dir data/processed_reconv/ \
     --output checkpoints/run_name \
     --epochs 50 --batch-size 3000 --max-paths 256 \
     --amp --checkpointing --num-workers 4

@@ -19,7 +19,7 @@ Usage
     conda activate deepgate
     python scripts/build_fault_dataset.py \\
         --bench_dirs data/bench/ISCAS85 data/bench/iscas89 \\
-        --output /home/local1/cache-cw/fault_dataset.pkl \\
+        --output data/fault_dataset.pkl \\
         --max_faults 0 \\
         --sim_attempts 10 \\
         --workers 1

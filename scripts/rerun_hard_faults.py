@@ -46,11 +46,21 @@ def main():
         reset_statistics()
         
         start_v = time.time()
-        detected_v = podem(circuit, fault, total_gates, backtrace_func=simple_backtrace, max_backtracks=100000)
+        detected_v = podem(
+            circuit,
+            fault,
+            total_gates,
+            backtrace_func=simple_backtrace,
+            max_backtracks=100000,
+        )
         elapsed_v = time.time() - start_v
         stats_v = get_statistics()
         
-        print(f"Fault {hf['id']} Vanilla: Detected={detected_v}, Backtracks={stats_v.get('backtrack_count', 0)}, Time={elapsed_v*1000:.2f}ms")
+        print(
+            f"Fault {hf['id']} Vanilla: Detected={detected_v}, "
+            f"Backtracks={stats_v.get('backtrack_count', 0)}, "
+            f"Time={elapsed_v * 1000:.2f}ms"
+        )
         
         # 2. Re-verify AI (for reference/timing consistency)
         # Note: We already know AI solves these, but let's get a fresh timing in this environment

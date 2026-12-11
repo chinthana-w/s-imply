@@ -207,13 +207,13 @@ Override the command for one launch:
 
 ```bash
 python -m src.orchestration.cli launch <run_id> \
-    --agent-cmd "codex exec --cd /home/local1/chinthana/s-imply --sandbox workspace-write -"
+    --agent-cmd "codex exec --cd . --sandbox workspace-write -"
 ```
 
 Or configure it once in the shell:
 
 ```bash
-export S_IMPLY_AGENT_CMD="codex exec --cd /home/local1/chinthana/s-imply --sandbox workspace-write -"
+export S_IMPLY_AGENT_CMD="codex exec --cd . --sandbox workspace-write -"
 python -m src.orchestration.cli launch <run_id>
 ```
 

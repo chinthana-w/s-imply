@@ -91,7 +91,7 @@ circuit, fault, pattern, and reconvergent path pair.
 ```bash
 python -m scripts.build_fault_dataset \
     --bench_dirs data/bench/ISCAS85 data/bench/iscas89 \
-    --output /home/local1/cache-cw/iscas85_89_fault_chunks \
+    --output data/iscas85_89_fault_chunks \
     --max_faults 0 \
     --patterns-per-fault 1 \
     --sim_attempts 50 \
@@ -104,8 +104,8 @@ training:
 
 ```bash
 python -m src.ml.core.dataset preprocess \
-    --input /home/local1/cache-cw/iscas85_89_fault_chunks \
-    --out /home/local1/cache-cw/iscas85_89_shards \
+    --input data/iscas85_89_fault_chunks \
+    --out data/iscas85_89_shards \
     --max_len 50 \
     --shard_size 5000 \
     --dtype float16 \
@@ -124,7 +124,7 @@ weights explicitly.
 
 ```bash
 python -m src.ml.train train \
-    --processed-dir /home/local1/cache-cw/iscas85_89_shards \
+    --processed-dir data/iscas85_89_shards \
     --output checkpoints/experiment_name \
     --epochs 50 \
     --batch-size 3000 \

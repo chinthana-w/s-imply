@@ -120,11 +120,17 @@ def main() -> None:
         f"| AI failed/timed out | {len(failed_rows):,} |",
         f"| Faults with reconvergent pairs | {with_pairs:,} ({with_pairs/max(1,completed):.2%}) |",
         f"| Direct AI precheck successes | {precheck:,} ({precheck/max(1,completed):.2%}) |",
-        f"| AI successes with fewer backtracks | {lower_bt:,} ({lower_bt/max(1,len(solved_rows)):.2%}) |",
+        (
+            f"| AI successes with fewer backtracks | {lower_bt:,} "
+            f"({lower_bt / max(1, len(solved_rows)):.2%}) |"
+        ),
         f"| Zero-backtrack AI successes | {zero_bt:,} ({zero_bt/max(1,len(solved_rows)):.2%}) |",
         f"| Atalanta representative backtracks on AI successes | {source_bt:,} |",
         f"| AI search backtracks on AI successes | {ai_bt:,} |",
-        f"| Backtrack reduction on AI successes | {reduction:,} ({_fmt(100*reduction_pct if reduction_pct is not None else None)}%) |",
+        (
+            f"| Backtrack reduction on AI successes | {reduction:,} "
+            f"({_fmt(100 * reduction_pct if reduction_pct is not None else None)}%) |"
+        ),
         "",
         "```mermaid",
         "pie showData",
@@ -135,7 +141,10 @@ def main() -> None:
         "",
         "## Per-circuit comparison",
         "",
-        "| Circuit | Attempted | AI solved | AI coverage | Atalanta BT on AI successes | AI BT on successes | BT reduction |",
+        (
+            "| Circuit | Attempted | AI solved | AI coverage | "
+            "Atalanta BT on AI successes | AI BT on successes | BT reduction |"
+        ),
         "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for circuit, item in sorted(circuits.items()):
