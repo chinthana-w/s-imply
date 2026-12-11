@@ -11,7 +11,6 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-
 PREFERRED_BENCH_DIRS = (
     Path("data/bench/ITC99_all_numeric"),
     Path("data/bench/ISCAS85"),

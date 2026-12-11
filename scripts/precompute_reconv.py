@@ -1,12 +1,13 @@
 import os
 import sys
-import torch
+
 from tqdm import tqdm
 
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
 from src.atpg.recursive_reconv_solver import HierarchicalReconvSolver
 from src.util.io import parse_bench_file
+
 
 def main():
     bench_path = "data/bench/ITC99/b17.bench"

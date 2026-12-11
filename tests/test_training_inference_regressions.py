@@ -53,7 +53,8 @@ def test_reconv_only_filter_keeps_only_faults_with_pairs():
         Fault(3, LogicValue.ZERO),
     ]
     solver = SimpleNamespace(
-        _collect_and_sort_pairs=lambda gate_id: [{"reconv": gate_id}] if gate_id in {1, 3} else []
+        pair_cache={},
+        _collect_and_sort_pairs=lambda gate_id: [{"reconv": gate_id}] if gate_id in {1, 3} else [],
     )
 
     filtered, meta = benchmark_itc99_gate._filter_reconv_faults(faults, solver)

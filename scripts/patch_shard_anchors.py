@@ -20,9 +20,12 @@ active:
 
 Usage:
     python scripts/patch_shard_anchors.py \\
-        --shard-dir /home/local1/cache-cw/processed_reconv/ \\
+        --shard-dir data/processed_reconv \\
         [--prefer-value 1] \\
-        [--output-dir /path/to/output]   # omit to patch in-place
+        [--output-dir data/processed_reconv_patched]   # omit to patch in-place
+
+The default shard directory is ``data/processed_reconv``, or ``S_IMPLY_SHARD_DIR``
+when that environment variable is set.
 """
 
 from __future__ import annotations
@@ -100,13 +103,18 @@ def patch_shard(shard_path: str, prefer_value: int, out_path: str) -> dict:
     return {"n_valid": n_valid, "n_total": N}
 
 
+def _default_shard_dir() -> str:
+    return os.environ.get("S_IMPLY_SHARD_DIR", os.path.join("data", "processed_reconv"))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Patch shard anchors for training")
     parser.add_argument(
         "--shard-dir",
         type=str,
-        default="/home/local1/cache-cw/processed_reconv/",
-        help="Directory containing shard_NNNNN.pt files",
+        default=_default_shard_dir(),
+        help="Directory containing shard_NNNNN.pt files. Default: data/processed_reconv "
+        "or S_IMPLY_SHARD_DIR.",
     )
     parser.add_argument(
         "--prefer-value",

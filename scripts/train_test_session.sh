@@ -69,7 +69,8 @@ else
   MAX_SAMPLES_PER_CIRCUIT="${MAX_SAMPLES_PER_CIRCUIT:-50000}"
 fi
 
-CACHE_ROOT="${CACHE_ROOT:-/home/local1/cache-cw/simply_sessions/${RUN_ID}}"
+# Previous lab default was a machine-local SSD. Set CACHE_ROOT to move it.
+CACHE_ROOT="${CACHE_ROOT:-${ROOT_DIR}/.cache/simply_sessions/${RUN_ID}}"
 CHUNK_DIR="${CHUNK_DIR:-${CACHE_ROOT}/iscas85_89_fault_chunks}"
 SHARD_DIR="${SHARD_DIR:-${CACHE_ROOT}/iscas85_89_shards}"
 CHECKPOINT_DIR="${CHECKPOINT_DIR:-checkpoints/iscas85_89_${RUN_ID}}"

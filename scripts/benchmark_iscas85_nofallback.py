@@ -28,11 +28,16 @@ import time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 sys.setrecursionlimit(200000)
 
-import torch
+import torch  # noqa: E402
 
-from src.atpg.ai_podem import AiPodemConfig, HierarchicalReconvSolver, ModelPairPredictor, ai_podem
-from src.atpg.logic_sim_three import reset_gates
-from src.atpg.podem import (
+from src.atpg.ai_podem import (  # noqa: E402
+    AiPodemConfig,
+    HierarchicalReconvSolver,
+    ModelPairPredictor,
+    ai_podem,
+)
+from src.atpg.logic_sim_three import reset_gates  # noqa: E402
+from src.atpg.podem import (  # noqa: E402
     get_all_faults,
     get_statistics,
     initialize,
@@ -40,10 +45,15 @@ from src.atpg.podem import (
     reset_statistics,
     simple_backtrace,
 )
-from src.util.io import parse_bench_file
+from src.util.io import parse_bench_file  # noqa: E402
 
 
-def benchmark_circuit(bench_path: str, model_path: str, device: str, max_backtracks: int = 5000) -> dict:
+def benchmark_circuit(
+    bench_path: str,
+    model_path: str,
+    device: str,
+    max_backtracks: int = 5000,
+) -> dict:
     name = os.path.basename(bench_path).replace(".bench", "")
     print(f"\n[{name}] Parsing circuit...", flush=True)
     circuit, total_gates = parse_bench_file(bench_path)
@@ -105,7 +115,6 @@ def benchmark_circuit(bench_path: str, model_path: str, device: str, max_backtra
         else:
             ai_failed_count += 1
         if (i + 1) % 100 == 0:
-            total_so_far = len(ai_succeeded_faults) + ai_failed_count
             print(
                 f"[{name}]  AI progress: {i+1}/{len(reconv_faults)}  "
                 f"succ={len(ai_succeeded_faults)}  fail={ai_failed_count}  "
@@ -133,7 +142,10 @@ def benchmark_circuit(bench_path: str, model_path: str, device: str, max_backtra
         }
 
     # Step 3: Vanilla PODEM on exactly the matched set
-    print(f"[{name}] Running Vanilla PODEM on {len(ai_succeeded_faults)} matched faults...", flush=True)
+    print(
+        f"[{name}] Running Vanilla PODEM on {len(ai_succeeded_faults)} matched faults...",
+        flush=True,
+    )
     initialize(circuit, total_gates)
     van_bt_total = 0
     van_t_total = 0.0
@@ -201,9 +213,15 @@ def write_report(results: list[dict], model_path: str, report_path: str) -> None
     overall_speedup = total_van_t / max(total_ai_t, 0.001)
     ai_coverage = total_ai_succ / max(total_reconv, 1) * 100
 
+    reconv_pct = total_reconv / total_faults * 100
     lines.append(f"- **Total faults:** {total_faults:,}")
-    lines.append(f"- **Reconvergent faults:** {total_reconv:,} ({total_reconv/total_faults*100:.1f}% of all faults)")
-    lines.append(f"- **AI-PODEM coverage** (no fallback, on reconv faults): {total_ai_succ:,}/{total_reconv:,} = **{ai_coverage:.1f}%**")
+    lines.append(
+        f"- **Reconvergent faults:** {total_reconv:,} ({reconv_pct:.1f}% of all faults)"
+    )
+    lines.append(
+        "- **AI-PODEM coverage** (no fallback, on reconv faults): "
+        f"{total_ai_succ:,}/{total_reconv:,} = **{ai_coverage:.1f}%**"
+    )
     lines.append(f"- **Backtrack reduction** (on matched faults): **{overall_bt_red:.1f}%**")
     lines.append(f"- **Speedup** (on matched faults): **{overall_speedup:.2f}×**")
     lines.append("")
@@ -212,7 +230,9 @@ def write_report(results: list[dict], model_path: str, report_path: str) -> None
     lines.append("")
     lines.append("### Coverage (no fallback)")
     lines.append("")
-    lines.append("| Circuit | Total Faults | Reconv Faults | AI Succeeded | AI Failed | AI Coverage |")
+    lines.append(
+        "| Circuit | Total Faults | Reconv Faults | AI Succeeded | AI Failed | AI Coverage |"
+    )
     lines.append("|---------|-------------|---------------|--------------|-----------|-------------|")
     for r in results:
         cov = r["ai_succeeded"] / max(r["reconv_faults"], 1) * 100
@@ -252,10 +272,22 @@ def write_report(results: list[dict], model_path: str, report_path: str) -> None
 
     lines.append("## Notes")
     lines.append("")
-    lines.append("- *Reconvergent fault*: a fault where the AI solver finds a non-trivial reconvergent path structure and returns an assignment.")
-    lines.append("- *AI Succeeded*: AI-PODEM solved the fault within `max_backtracks=5000` using only the AI-generated assignment (no vanilla PODEM fallback).")
-    lines.append("- *Matched faults*: the exact subset of faults where AI succeeded — vanilla is evaluated on the same set for a fair comparison.")
-    lines.append("- *BT Reduction*: `(1 - AI_backtracks / Vanilla_backtracks) × 100%` on the matched set.")
+    lines.append(
+        "- *Reconvergent fault*: a fault where the AI solver finds a non-trivial "
+        "reconvergent path structure and returns an assignment."
+    )
+    lines.append(
+        "- *AI Succeeded*: AI-PODEM solved the fault within `max_backtracks=5000` "
+        "using only the AI-generated assignment (no vanilla PODEM fallback)."
+    )
+    lines.append(
+        "- *Matched faults*: the exact subset of faults where AI succeeded. "
+        "Vanilla is evaluated on the same set for a fair comparison."
+    )
+    lines.append(
+        "- *BT Reduction*: `(1 - AI_backtracks / Vanilla_backtracks) × 100%` "
+        "on the matched set."
+    )
     lines.append("")
 
     os.makedirs(os.path.dirname(report_path) or ".", exist_ok=True)

@@ -1,0 +1,8 @@
+# Runtime dependencies for supervised training, ATPG, and benchmarks.
+# Install PyTorch yourself so CPU runners do not pull a CUDA wheel:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# GPU builds: follow https://pytorch.org/get-started/locally/
+numpy>=1.24
+pandas>=2.0
+tqdm>=4.66
+psutil>=5.9

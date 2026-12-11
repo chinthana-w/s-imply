@@ -23,7 +23,6 @@ from src.atpg.podem import initialize
 from src.util.io import parse_bench_file
 from src.util.struct import Fault, LogicValue
 
-
 FIELDS = (
     "fault_index",
     "circuit",
