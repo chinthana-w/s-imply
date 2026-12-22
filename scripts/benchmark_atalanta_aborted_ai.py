@@ -15,8 +15,6 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-import torch
-
 from scripts.benchmark_tandem_fault_pool import _run_ai
 from src.atpg.ai_podem import AiPodemConfig, HierarchicalReconvSolver, ModelPairPredictor
 from src.atpg.podem import initialize
@@ -155,7 +153,7 @@ def main() -> None:
     parser.add_argument("--fault-list", required=True)
     parser.add_argument("--model", required=True)
     parser.add_argument("--out-dir", required=True)
-    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    parser.add_argument("--device", choices=("auto", "cpu", "cuda", "mps"), default="auto")
     parser.add_argument("--timeout", type=float, default=5.0)
     parser.add_argument("--max-backtracks", type=int, default=100000)
     parser.add_argument("--candidate-count", type=int, default=8)
@@ -177,9 +175,9 @@ def main() -> None:
     if len(rows) > len(faults):
         raise RuntimeError("checkpoint has more rows than the selected fault pool")
 
-    device = args.device
-    if device == "cuda" and not torch.cuda.is_available():
-        raise RuntimeError("CUDA requested but torch.cuda.is_available() is false")
+    from src.ml.device import resolve_device_name
+
+    device = resolve_device_name(args.device)
     config = AiPodemConfig(
         model_path=args.model,
         device=device,

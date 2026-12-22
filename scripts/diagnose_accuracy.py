@@ -37,7 +37,9 @@ GATE_NAMES = {
 
 
 def diagnose(args):
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    from src.ml.device import resolve_torch_device
+
+    device = resolve_torch_device("auto")
     print(f"Device: {device}")
 
     # Load model

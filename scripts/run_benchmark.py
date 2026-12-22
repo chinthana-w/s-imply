@@ -18,8 +18,6 @@ import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-import torch
-
 from src.atpg.ai_podem import AiPodemConfig, HierarchicalReconvSolver, ModelPairPredictor, ai_podem
 from src.atpg.logic_sim_three import reset_gates
 from src.atpg.podem import (
@@ -82,7 +80,9 @@ def main():
     parser.add_argument("--timeout", type=float, default=10.0, help="Per-fault timeout (s)")
     args = parser.parse_args()
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    from src.ml.device import resolve_device_name
+
+    device = resolve_device_name("auto")
     print(f"Device: {device}")
     print(f"Model: {args.model}")
     print(f"Bench: {args.bench_dir}")

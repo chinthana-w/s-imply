@@ -19,6 +19,7 @@ from src.atpg.recursive_reconv_solver import (
 )
 from src.ml.core.model import MultiPathTransformer
 from src.ml.data.embedding import EmbeddingExtractor
+from src.ml.device import move_tensor, resolve_torch_device, to_device_with_fallback
 from src.util.struct import Fault, Gate, GateType, LogicValue
 
 
@@ -72,7 +73,7 @@ def _binary_constraint_value(value: LogicValue | int) -> LogicValue | None:
 @dataclass
 class AiPodemConfig:
     model_path: str
-    device: str = "cuda"
+    device: str = "auto"
     enable_ai_activation: bool = True
     enable_ai_propagation: bool = True
     verbose: bool = False
@@ -360,7 +361,8 @@ class ModelPairPredictor(ReconvPairPredictor):
         self.circuit_path = circuit_path
         self.circuit = circuit
         self.config = config
-        self.device = torch.device(config.device)
+        requested = config.device if config.device else "auto"
+        self.device = resolve_torch_device(requested)
         if config.verbose:
             print(f"[AI-BT] Using device: {self.device}")
 
@@ -370,7 +372,7 @@ class ModelPairPredictor(ReconvPairPredictor):
             circuit_path,
             pre_parsed_circuit=circuit,  # Avoids redundant re-parse inside extractor
         )
-        self.struct_emb = self.struct_emb.to(self.device)
+        self.struct_emb = move_tensor(self.struct_emb, self.device)
         # Map str(id) -> int(aig_id)
         self.gate_mapping = {int(k): int(v) for k, v in self.gate_mapping.items()}
         self.prediction_cache = {}
@@ -405,7 +407,9 @@ class ModelPairPredictor(ReconvPairPredictor):
                     num_encoder_layers=enc_layers,
                     num_interaction_layers=int_layers,
                     dim_feedforward=ffn_dim,
-                ).to(self.device)
+                )
+                model, self.device = to_device_with_fallback(model, self.device)
+                self.struct_emb = move_tensor(self.struct_emb, self.device)
                 if "model_state_dict" in checkpoint:
                     model.load_state_dict(checkpoint["model_state_dict"])
                 elif "state_dict" in checkpoint:
@@ -426,7 +430,9 @@ class ModelPairPredictor(ReconvPairPredictor):
             num_encoder_layers=3,
             num_interaction_layers=3,
             dim_feedforward=512,
-        ).to(self.device)
+        )
+        model, self.device = to_device_with_fallback(model, self.device)
+        self.struct_emb = move_tensor(self.struct_emb, self.device)
         model.eval()
         return model
 
@@ -612,14 +618,30 @@ class ModelPairPredictor(ReconvPairPredictor):
         with torch.no_grad():
             # Inject noise if seed is provided. Scale could be configurable.
             perturb_scale = 0.5 if seed is not None else 0.0
-            logits, solv_logits = self.model(
-                batch_embs,
-                batch_mask,
-                batch_types,
-                node_ids=batch_ids,  # Pass Node IDs for embedding
-                seed=seed,
-                perturb_scale=perturb_scale,
-            )
+            try:
+                logits, solv_logits = self.model(
+                    batch_embs,
+                    batch_mask,
+                    batch_types,
+                    node_ids=batch_ids,  # Pass Node IDs for embedding
+                    seed=seed,
+                    perturb_scale=perturb_scale,
+                )
+            except Exception as exc:
+                if self.device.type != "mps":
+                    raise
+                print(f"[AI-BT] MPS inference failed ({exc}); falling back to CPU.")
+                self.device = torch.device("cpu")
+                self.model = self.model.to(self.device)
+                self.struct_emb = self.struct_emb.to(self.device)
+                logits, solv_logits = self.model(
+                    batch_embs.cpu(),
+                    batch_mask.cpu(),
+                    batch_types.cpu(),
+                    node_ids=batch_ids.cpu(),
+                    seed=seed,
+                    perturb_scale=perturb_scale,
+                )
 
         # 3. Decode deterministic candidate set.
         probs = torch.softmax(logits, dim=-1)  # [1, P, L, 2]
@@ -942,7 +964,7 @@ def ai_podem(
                 # Create config from args
                 config = AiPodemConfig(
                     model_path=model_path,
-                    device="cuda" if torch.cuda.is_available() else "cpu",
+                    device="auto",
                     enable_ai_activation=enable_ai_activation,
                     enable_ai_propagation=enable_ai_propagation,
                     no_fallback=no_fallback,

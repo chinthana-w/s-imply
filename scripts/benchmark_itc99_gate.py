@@ -279,11 +279,12 @@ def _compact_gate_meta(gate_meta: dict) -> dict:
 
 
 def _select_device(requested: str) -> str:
-    if requested == "auto":
-        return "cuda" if torch.cuda.is_available() else "cpu"
-    if requested == "cuda" and not torch.cuda.is_available():
-        raise RuntimeError("--device cuda requested, but CUDA is not available")
-    return requested
+    from src.ml.device import resolve_device_name
+
+    try:
+        return resolve_device_name(requested)
+    except RuntimeError as exc:
+        raise RuntimeError(f"--device {requested} requested, but it is not available") from exc
 
 
 def _read_meminfo() -> dict[str, float]:
@@ -776,7 +777,7 @@ def _write_notion_summary(path: str, report: dict, manifest_path: str | None) ->
 def main() -> None:
     parser = argparse.ArgumentParser(description="Benchmark the ITC99 10% gate subset")
     parser.add_argument("--model", required=True)
-    parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    parser.add_argument("--device", choices=["auto", "cpu", "cuda", "mps"], default="auto")
     parser.add_argument("--fault-list", default="data/bench/ITC99/b17_gate_10pct_faults.json")
     parser.add_argument("--out", default="docs/itc99_gate_report.json")
     parser.add_argument("--max-backtracks", type=int, default=5000)

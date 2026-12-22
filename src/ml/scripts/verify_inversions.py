@@ -15,7 +15,9 @@ from src.util.struct import GateType
 
 
 def verify_inversions(dataset_path, checkpoint_path, num_samples=100):
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    from src.ml.device import resolve_torch_device
+
+    device = resolve_torch_device("auto")
 
     print(f"Loading dataset from {dataset_path}...")
     dataset = ReconvergentPathsDataset(

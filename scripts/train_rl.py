@@ -26,6 +26,7 @@ from tqdm import tqdm
 
 # Legacy mapping for pickle loads
 from src.ml.core.model import MultiPathTransformer
+from src.ml.device import resolve_torch_device, to_device_with_fallback
 
 
 @dataclass
@@ -367,7 +368,7 @@ def main():
         max_paths=args.max_paths,
     )
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = resolve_torch_device("auto")
     if device.type == "cuda":
         try:
             # Test if CUDA actually works (e.g. check for sm_120 compatibility)
@@ -419,7 +420,8 @@ def main():
         nhead=config.nhead,
         num_encoder_layers=config.num_encoder_layers,
         num_interaction_layers=config.num_interaction_layers,
-    ).to(device)
+    )
+    model, device = to_device_with_fallback(model, device)
 
     # Multi-GPU support
     if torch.cuda.device_count() > 1:

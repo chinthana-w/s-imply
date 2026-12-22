@@ -19,6 +19,7 @@ from src.atpg.ai_podem import ModelPairPredictor, ai_podem  # noqa: E402
 from src.atpg.logic_sim_three import reset_gates  # noqa: E402
 from src.atpg.podem import get_all_faults, get_statistics, reset_statistics  # noqa: E402
 from src.atpg.recursive_reconv_solver import HierarchicalReconvSolver  # noqa: E402
+from src.ml.device import resolve_device_name  # noqa: E402
 from src.ml.rl.rl_recorder import ExperienceRecorder  # noqa: E402
 from src.util.io import parse_bench_file  # noqa: E402
 
@@ -69,7 +70,7 @@ def collect_experience(
     total_episodes = 0
     total_success = 0
 
-    device = f"cuda:{gpu_id}" if torch.cuda.is_available() else "cpu"
+    device = f"cuda:{gpu_id}" if torch.cuda.is_available() else resolve_device_name("auto")
 
     # Load the model once and share across all benchmarks to avoid redundant
     # torch.load + GPU transfers for every circuit.

@@ -3,7 +3,6 @@ import sys
 import time
 
 import pandas as pd
-import torch
 
 # Add root to sys.path
 sys.path.append(os.getcwd())
@@ -67,7 +66,7 @@ def main():
         model_path = "checkpoints/supervised_v5/best_model.pth"
         config = AiPodemConfig(
             model_path=model_path,
-            device="cuda" if torch.cuda.is_available() else "cpu",
+            device="auto",
             enable_ai_activation=True,
             enable_ai_propagation=False
         )

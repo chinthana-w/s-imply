@@ -14,6 +14,7 @@ import torch
 from src.ml.core.dataset import ReconvergentPathsDataset, reconv_collate, resolve_gate_types
 from src.ml.core.loss import reinforce_loss
 from src.ml.core.model import MultiPathTransformer
+from src.ml.device import resolve_torch_device, to_device_with_fallback
 
 
 @torch.no_grad()
@@ -75,14 +76,7 @@ def main() -> None:
     ap.add_argument("--cpu", action="store_true")
     args = ap.parse_args()
 
-    device = (
-        torch.device("cpu") if args.cpu or (not torch.cuda.is_available()) else torch.device("cuda")
-    )
-
-    ds = ReconvergentPathsDataset(args.dataset, device=device)
-    dl = torch.utils.data.DataLoader(
-        ds, batch_size=args.batch_size, shuffle=False, collate_fn=reconv_collate
-    )
+    device = torch.device("cpu") if args.cpu else resolve_torch_device("auto")
 
     model = MultiPathTransformer(
         input_dim=args.embedding_dim,
@@ -90,7 +84,13 @@ def main() -> None:
         nhead=args.nhead,
         num_encoder_layers=args.num_encoder_layers,
         num_interaction_layers=args.num_interaction_layers,
-    ).to(device)
+    )
+    model, device = to_device_with_fallback(model, device)
+
+    ds = ReconvergentPathsDataset(args.dataset, device=device)
+    dl = torch.utils.data.DataLoader(
+        ds, batch_size=args.batch_size, shuffle=False, collate_fn=reconv_collate
+    )
 
     state = torch.load(args.checkpoint, map_location=device)
     if "state_dict" in state:

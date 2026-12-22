@@ -28,8 +28,6 @@ import time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 sys.setrecursionlimit(200000)
 
-import torch  # noqa: E402
-
 from src.atpg.ai_podem import (  # noqa: E402
     AiPodemConfig,
     HierarchicalReconvSolver,
@@ -307,7 +305,9 @@ def main():
                         help="Max PODEM backtracks per AI attempt (default 500 for fast failure)")
     args = parser.parse_args()
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    from src.ml.device import resolve_device_name
+
+    device = resolve_device_name("auto")
     print(f"Device: {device}  Model: {args.model}", flush=True)
     os.makedirs(args.out_dir, exist_ok=True)
 

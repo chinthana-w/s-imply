@@ -17,6 +17,7 @@ from typing import Dict, List, Optional, Tuple
 
 import torch
 
+from src.ml.device import embed_device_from_env, to_device_with_fallback
 from src.util.aig import bench_to_aig_file
 from src.util.io import parse_bench_file
 
@@ -139,18 +140,26 @@ def _embed_with_deepgate(bench_path: str):
         if not mapping:
             raise RuntimeError("AIG conversion produced an empty gate map")
 
-        device_name = os.environ.get("S_IMPLY_EMBED_DEVICE", "").strip()
-        if not device_name:
-            device_name = "cuda" if torch.cuda.is_available() else "cpu"
-        device = torch.device(device_name)
+        device = embed_device_from_env()
         model = deepgate.Model()
         model.load_pretrained()
-        model = model.to(device)
+        model, device = to_device_with_fallback(model, device)
         model.eval()
         parser = deepgate.BenchParser()
-        graph = parser.read_bench(aig_path).to(device)
-        with torch.no_grad():
-            hs, hf = model(graph)
+        graph = parser.read_bench(aig_path)
+        try:
+            graph = graph.to(device)
+            with torch.no_grad():
+                hs, hf = model(graph)
+        except Exception as exc:
+            if device.type != "mps":
+                raise
+            print(f"[embed] MPS DeepGate inference failed ({exc}); falling back to CPU.")
+            device = torch.device("cpu")
+            model = model.to(device)
+            graph = parser.read_bench(aig_path).to(device)
+            with torch.no_grad():
+                hs, hf = model(graph)
         return hs.detach().cpu().float(), hf.detach().cpu().float(), mapping
     finally:
         try:

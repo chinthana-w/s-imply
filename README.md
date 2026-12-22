@@ -112,8 +112,11 @@ export DEEPGATE_PATH="$PWD/third_party/python-deepgate"
 ```
 
 `DEEPGATE_ROOT` is accepted as an alias. `S_IMPLY_EMBED_DEVICE` overrides the
-inference device (`cpu` or `cuda`). Embeddings are cached beside each circuit in
-`.deepgate_cache/<name>.full.pt`.
+inference device (`cpu`, `cuda`, `mps`, or `auto`). When unset or `auto`,
+S-Imply prefers CUDA, then Apple Metal (MPS), then CPU. Embeddings are cached
+beside each circuit in `.deepgate_cache/<name>.full.pt`. Training and AI-PODEM
+use the same preference order. Pass `--device cpu|cuda|mps|auto` where a script
+exposes that flag.
 
 Atalanta, a separate combinational ATPG binary used by some benchmark scripts,
 is not vendored. `scripts/setup_atalanta.sh` clones and builds a pinned
