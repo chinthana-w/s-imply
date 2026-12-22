@@ -2,7 +2,6 @@ import os
 import time
 
 import pandas as pd
-import torch
 
 from src.atpg.ai_podem import (
     AiPodemConfig,
@@ -41,7 +40,7 @@ def main():
     # Initialize AI
     config = AiPodemConfig(
         model_path=model_path,
-        device="cuda" if torch.cuda.is_available() else "cpu",
+        device="auto",
         enable_ai_activation=True,
         enable_ai_propagation=False,
         verbose=False

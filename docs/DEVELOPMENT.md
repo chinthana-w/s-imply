@@ -21,7 +21,7 @@ machine does not download a CUDA wheel. See the README.
 | Variable | Role |
 | --- | --- |
 | `DEEPGATE_PATH` or `DEEPGATE_ROOT` | Checkout of [python-deepgate](https://github.com/zshi0616/python-deepgate). Also accepted: `third_party/python-deepgate`. |
-| `S_IMPLY_EMBED_DEVICE` | `cpu` or `cuda` for DeepGate inference. Default: CUDA if the installed PyTorch sees a GPU, otherwise CPU. |
+| `S_IMPLY_EMBED_DEVICE` | `cpu`, `cuda`, `mps`, or `auto` for DeepGate inference. Default/`auto`: CUDA, then MPS, then CPU. |
 | `S_IMPLY_SHARD_DIR` | Default directory for `scripts/patch_shard_anchors.py`. Falls back to `data/processed_reconv`. |
 | `CACHE_ROOT` | Root for `scripts/train_test_session.sh` chunks and shards. Default: `.cache/simply_sessions/<run id>` inside the repo. |
 | `S_IMPLY_AGENT_CMD` | Shell command the orchestration runner uses for an external coding agent. |

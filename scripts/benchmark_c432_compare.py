@@ -34,10 +34,9 @@ def run_mode(bench_path, model_path, mode, faults, circuit, total_gates):
     if mode in ("ai_activation", "ai_all"):
         print(f"  [{mode}] Initializing AI Model...")
         try:
-            import torch
             config = AiPodemConfig(
                 model_path=model_path,
-                device="cuda" if torch.cuda.is_available() else "cpu",
+                device="auto",
                 enable_ai_activation=(mode in ("ai_activation", "ai_all")),
                 enable_ai_propagation=(mode == "ai_all"),
             )

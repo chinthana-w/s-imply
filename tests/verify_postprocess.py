@@ -100,7 +100,9 @@ def main():
     p.add_argument("--max-batches", type=int, default=20)
     args = p.parse_args()
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    from src.ml.device import resolve_torch_device
+
+    device = resolve_torch_device("auto")
     ckpt = torch.load(args.checkpoint, map_location=device, weights_only=False)
     cfg_dict = ckpt.get("config", {})
 

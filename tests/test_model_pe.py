@@ -1,22 +1,13 @@
 import torch
 
 from src.ml.core.model import MultiPathTransformer, PositionalEncoding
+from src.ml.device import resolve_torch_device
 
 
 def test_cuda_and_amp():
-    # Detect device
-    if torch.cuda.is_available():
-        try:
-            device = torch.device("cuda")
-            # Test if we can actually use it
-            torch.randn(1, device=device)
-            print(f"Using device: {device}")
-        except Exception as e:
-            print(f"CUDA available but failed to use: {e}. Falling back to CPU.")
-            device = torch.device("cpu")
-    else:
-        print("CUDA not available, using CPU.")
-        device = torch.device("cpu")
+    # Detect device: CUDA, then MPS, then CPU.
+    device = resolve_torch_device("auto")
+    print(f"Using device: {device}")
 
     # Tiny model
     B, P, L, D = 2, 4, 10, 32

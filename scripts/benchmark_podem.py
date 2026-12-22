@@ -190,7 +190,9 @@ def main():
     )
     args = parser.parse_args()
 
-    device = "cuda"
+    from src.ml.device import resolve_device_name
+
+    device = resolve_device_name("auto")
 
     with _maybe_log_output(args.log_file):
         # SA0 → LogicValue.D (good machine output is 1, D)

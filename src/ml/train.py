@@ -45,6 +45,12 @@ from src.ml.core.loss import (
     reinforce_loss,
 )
 from src.ml.core.model import MultiPathTransformer
+from src.ml.device import (
+    is_accelerator,
+    probe_device,
+    resolve_torch_device,
+    to_device_with_fallback,
+)
 
 # Suppress annoying prototype warnings from PyTorch transformer
 warnings.filterwarnings("ignore", message="The PyTorch API of nested tensors is in prototype stage")
@@ -190,6 +196,7 @@ class TrainConfig:
     resume: bool = False  # if True, load full training state from output/resume.pth
     gpu_ids: str = "all"  # CUDA device ordinals for DataParallel, e.g. "0,1" or "all"
     single_gpu: bool = False  # force one CUDA device even when several are visible
+    device: str = "auto"  # auto | cpu | cuda | cuda:N | mps
 
 
 
@@ -247,8 +254,8 @@ def make_dataloaders(cfg: TrainConfig, device: torch.device) -> Tuple[DataLoader
         processed_dir = os.path.join(dataset_dir, "reconv_processed")
         load_processed = os.path.isdir(processed_dir)
 
-    # For best throughput, keep dataset tensors on CPU and move whole batches to GPU
-    dataset_device = torch.device("cpu") if device.type == "cuda" else device
+    # For best throughput, keep dataset tensors on CPU and move whole batches to the accelerator
+    dataset_device = torch.device("cpu") if is_accelerator(device) else device
 
     # Import collate function and partial it if needed
     import functools
@@ -407,6 +414,23 @@ def make_dataloaders(cfg: TrainConfig, device: torch.device) -> Tuple[DataLoader
             persistent_workers=cfg.num_workers > 0,
         )
         print("DataLoaders initialized.", flush=True)
+    elif device.type == "mps":
+        train_loader = DataLoader(
+            train_set,
+            batch_size=cfg.batch_size,
+            shuffle=True,
+            collate_fn=final_collate_fn,
+            num_workers=0,
+            pin_memory=False,
+        )
+        val_loader = DataLoader(
+            val_set,
+            batch_size=cfg.batch_size,
+            shuffle=False,
+            collate_fn=final_collate_fn,
+            num_workers=0,
+            pin_memory=False,
+        )
     else:
         train_loader = DataLoader(
             train_set,
@@ -585,7 +609,8 @@ def train_one_epoch(
         _oom_batch_skipped = False
         for _oom_attempt in range(cfg.oom_max_retries + 1):
             try:
-                with torch.amp.autocast("cuda", enabled=cfg.amp):  # type: ignore[attr-defined]
+                autocast_enabled = bool(cfg.amp) and device.type != "mps"
+                with torch.amp.autocast("cuda", enabled=autocast_enabled):  # type: ignore[attr-defined]
                     logits, solv_logits = model(
                         paths,
                         masks,
@@ -757,7 +782,7 @@ def evaluate(
         node_ids = batch["node_ids"]
         files = batch["files"]
 
-        if device.type == "cuda":
+        if is_accelerator(device):
             paths = paths.to(device, non_blocking=True)
             masks = masks.to(device, non_blocking=True)
             node_ids = node_ids.to(device, non_blocking=True)
@@ -802,7 +827,8 @@ def evaluate(
         else:
             gtypes = resolve_gate_types(node_ids, files, device)
 
-        with torch.amp.autocast("cuda", enabled=cfg.amp):  # type: ignore[attr-defined]
+        autocast_enabled = bool(cfg.amp) and device.type != "mps"
+        with torch.amp.autocast("cuda", enabled=autocast_enabled):  # type: ignore[attr-defined]
             logits, solv_logits = model(
                 paths, masks, gate_types=gtypes if cfg.use_gate_type_embedding else None
             )
@@ -953,6 +979,7 @@ def cmd_train(args: argparse.Namespace) -> None:
         resume=getattr(args, "resume", False),
         gpu_ids=getattr(args, "gpu_ids", "all"),
         single_gpu=getattr(args, "single_gpu", False),
+        device=getattr(args, "device", "auto"),
     )
 
     # Diagnostic logs for memory
@@ -965,9 +992,20 @@ def cmd_train(args: argparse.Namespace) -> None:
     if getattr(args, "checkpoint_dir", None):
         cfg.output = args.checkpoint_dir
 
-    cuda_device_ids = _resolve_cuda_device_ids(cfg.gpu_ids, cfg.single_gpu)
-    device = torch.device(f"cuda:{cuda_device_ids[0]}" if cuda_device_ids else "cpu")
-    
+    requested = (cfg.device or "auto").strip().lower()
+    if requested in {"", "auto"}:
+        cuda_device_ids = _resolve_cuda_device_ids(cfg.gpu_ids, cfg.single_gpu)
+        if cuda_device_ids:
+            device = torch.device(f"cuda:{cuda_device_ids[0]}")
+        else:
+            device = resolve_torch_device("auto")
+    else:
+        device = resolve_torch_device(requested)
+        cuda_device_ids = (
+            _resolve_cuda_device_ids(cfg.gpu_ids, cfg.single_gpu) if device.type == "cuda" else []
+        )
+    device = probe_device(device)
+
     if cfg.verbose:
         if device.type == "cuda":
             try:
@@ -977,6 +1015,8 @@ def cmd_train(args: argparse.Namespace) -> None:
             print(f"Using device: {device} ({dev_name})", flush=True)
             if len(cuda_device_ids) > 1:
                 print(f"Using DataParallel on {len(cuda_device_ids)} GPUs: {cuda_device_ids}")
+        elif device.type == "mps":
+            print("Using device: mps (Apple Metal)", flush=True)
         else:
             print("Using device: cpu (CUDA not available)")
 
@@ -1033,7 +1073,8 @@ def cmd_train(args: argparse.Namespace) -> None:
         num_encoder_layers=cfg.num_encoder_layers,
         num_interaction_layers=cfg.num_interaction_layers,
         dim_feedforward=cfg.dim_feedforward,
-    ).to(device)
+    )
+    model, device = to_device_with_fallback(model, device)
     print("Model initialized and moved to device.")
 
     if device.type == "cuda" and len(cuda_device_ids) > 1:
@@ -1078,7 +1119,7 @@ def cmd_train(args: argparse.Namespace) -> None:
             print(f"Warning: Failed to load weights: {e}")
 
     optim = torch.optim.AdamW(model.parameters(), lr=cfg.lr)
-    scaler = GradScaler("cuda", enabled=cfg.amp)
+    scaler = GradScaler("cuda", enabled=bool(cfg.amp) and device.type != "mps")
 
     # Cosine LR scheduler with linear warmup
     warmup_epochs = min(3, cfg.epochs // 4)
@@ -1274,6 +1315,12 @@ def build_argparser() -> argparse.ArgumentParser:
     )
     t.add_argument("--bench-dir", type=str, default="", help="Base directory for benchmark files")
     t.add_argument("--amp", action="store_true", help="Enable Automatic Mixed Precision (AMP)")
+    t.add_argument(
+        "--device",
+        type=str,
+        default="auto",
+        help="Device: auto, cpu, cuda, cuda:N, or mps. auto prefers CUDA, then MPS, then CPU.",
+    )
     t.add_argument(
         "--include-hard-negatives",
         action="store_true",

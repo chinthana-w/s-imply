@@ -24,8 +24,6 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-import torch
-
 from scripts.benchmark_itc99_gate import ImprovedHintBacktracer
 from src.atpg.ai_podem import AiPodemConfig, HierarchicalReconvSolver, ModelPairPredictor
 from src.atpg.logic_sim_three import fault_is_at_po, logic_sim, reset_gates
@@ -610,7 +608,7 @@ def main() -> None:
     parser.add_argument("--fault-list", required=True)
     parser.add_argument("--model", required=True)
     parser.add_argument("--out-dir", required=True)
-    parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
+    parser.add_argument("--device", choices=("auto", "cpu", "cuda", "mps"), default="auto")
     parser.add_argument("--baseline-timeout", type=float, default=10.0)
     parser.add_argument("--tandem-timeout", type=float, default=5.0)
     parser.add_argument("--max-backtracks", type=int, default=5000)
@@ -700,9 +698,9 @@ def main() -> None:
     _write_csv(baseline_path, BASELINE_FIELDS, baseline_rows)
     print("[classic10] complete; loading AI model for tandem phase", flush=True)
 
-    device = args.device
-    if device == "auto":
-        device = "cuda" if torch.cuda.is_available() else "cpu"
+    from src.ml.device import resolve_device_name
+
+    device = resolve_device_name(args.device)
     config = AiPodemConfig(
         model_path=args.model,
         device=device,

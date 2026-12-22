@@ -14,7 +14,9 @@ from src.ml.train import (
 
 
 def inspect_failures(dataset_path, checkpoint_path, batch_size=1, num_workers=0):
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    from src.ml.device import resolve_torch_device
+
+    device = resolve_torch_device("auto")
 
     # Load dataset
     print(f"Loading dataset from {dataset_path}...")

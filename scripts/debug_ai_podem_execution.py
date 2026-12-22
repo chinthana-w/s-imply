@@ -2,8 +2,6 @@ import argparse
 import os
 import sys
 
-import torch
-
 # Add src to path
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
@@ -20,8 +18,8 @@ def main():
     parser.add_argument(
         "--device",
         type=str,
-        default="cuda" if torch.cuda.is_available() else "cpu",
-        help="Device to use for inference (cuda/cpu)",
+        default="auto",
+        help="Device to use for inference (auto/cuda/mps/cpu)",
     )
     args = parser.parse_args()
 
