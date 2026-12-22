@@ -141,10 +141,11 @@ Full ISCAS85, ISCAS89, and ITC99 suites are not in this repository. Place
 | ISCAS89 | `data/bench/iscas89/` |
 | ITC99 | `data/bench/ITC99/` |
 
-One public ISCAS85 mirror is
-[ZhijingEu/ISCAS-85-Benchmark-Circuits](https://github.com/ZhijingEu/ISCAS-85-Benchmark-Circuits).
-ITC'99 combinational benches are distributed by the benchmark organizers; copy
-whatever `.bench` release you are allowed to use into `data/bench/ITC99/`.
+`python -m scripts.download_benchmarks` fetches public ISCAS85/ISCAS89
+`.bench` files from the Apache-2.0 ISPRAS mirror and ITC99 combinational
+`_C` benches from the EUPL-1.2 I99T release, then writes numeric netlists
+under `data/bench/`. Checksums are recorded in `docs/benchmark_checksums.json`.
+The files themselves stay gitignored except `c17.bench`.
 Generated datasets and checkpoints stay on local disk. `checkpoints/` is
 gitignored, and so is `data/` except the c17 netlist above.
 
@@ -252,8 +253,9 @@ Classic baseline budget 10 s; tandem classic 5 s and AI 5 s.
 | Tandem union | 9,669 | 96.69% |
 
 AI-only solves in that file: 0. The 10 s classic column is far below the 5 s
-classic column in the same summary. The report does not explain that gap, so
-it is not a clean "more time, more detections" comparison.
+classic column in the same summary. That inversion is a parser fanout bug,
+documented in `docs/discrepancy_reconciliation.md`. It is not a budget
+comparison.
 
 **ITC99 reconvergent pool, 10,000 faults.** Source:
 `docs/session_reports/20260629_itc99_reconv_pool_10000/merged_summary.json`.
@@ -264,7 +266,12 @@ activation prechecks.
 **Atalanta-aborted pool, 19,755 faults.** Source:
 `docs/session_reports/20260716_atalanta_aborted_ai/summary.json`.
 AI solved 12,787 (coverage 0.647) at a 5 s timeout.
-`comp_report.md` in the same directory prints 13,573 / 19,755. Use the JSON.
+`comp_report.md` now matches that JSON.
+
+**Classic 10 s timeout rescue, 2,544 faults.** Source:
+`docs/session_reports/20260706_classic10_timeout_ai_on_timeouts/ai_on_classic_timeouts_per_fault.csv`.
+AI solved 149 / 2,544 (5.86%). The older markdown headline of 649 / 25.51%
+does not match the CSV.
 
 **ISCAS85, no-fallback AI-PODEM.** Source: `docs/benchmark_report.md`
 (dated 2026-03-31). 71 of 20,804 reconvergent faults detected (0.3%). That

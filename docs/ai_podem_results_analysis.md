@@ -37,16 +37,20 @@ under a fundamentally different (non-exhaustive) search strategy.
 
 | Scenario | AI-Guided | Classic PODEM |
 |---|---|---|
-| Mean time (successful faults) | 0.97 s | 1.21 s |
-| Median time (successful faults) | 0.26 s | 0.40 s |
-| Mean time (failed faults) | 8.76 s | **30.0 s** |
-| Median time (failed faults) | 7.46 s | **30.0 s** |
-| Total wall time (546 faults) | ~1 322 s | **3 228 s** |
+| Mean time (successful faults) | 4.12 s | 1.21 s |
+| Median time (successful faults) | 2.01 s | 0.40 s |
+| Mean time (failed faults) | 40.39 s | **30.03 s** |
+| Median time (failed faults) | 38.80 s | **30.01 s** |
+| Total wall time (546 faults) | 5 950.13 s | **3 227.52 s** |
 
-- AI is **2.4× faster overall** (1 322 s vs 3 228 s on the same fault set).
-- The speedup is most dramatic on failures: classic PODEM hits its 30-second timeout on every
-  hard fault; the AI method times out in ~8.8 s on average because the AI assignment phase
-  fails quickly, capping the wasted PODEM search time.
+These times are recomputed from `docs/itc99_gate_report.csv` and match
+`docs/itc99_gate_report.json` (`total_time_s=5950.13`, `classic_time_s=3227.52`).
+The JSON records `ai_timeout=5.0` and `classic_timeout=30.0`. Earlier copies of
+this note listed 0.97 s / 8.76 s / 1 322 s; those AI times are not in the CSV.
+
+- On this 546-fault slice, AI-PODEM used more wall time than classic PODEM
+  (5 950 s vs 3 228 s). The retained efficiency claim is the backtrack reduction
+  on faults both methods solved, not a wall-time speedup.
 
 ### Backtrack Count (on faults both methods solved, n = 442)
 
@@ -109,9 +113,9 @@ simulatable and detected the fault.
    the retry mechanism does not recover. The model has not been trained to exhaustively cover
    corner cases in very deep reconvergent cones.
 
-2. **High variance on solve times.** The AI median success time (0.26 s) is fast, but the
-   mean (0.97 s) is inflated by a subset of hard faults where multi-candidate sampling and
-   retries consume significant time. Classic PODEM has tighter variance on easy faults.
+2. **High variance on solve times.** The AI median success time (2.01 s) is below the
+   mean (4.12 s), which is inflated by a subset of hard faults where multi-candidate sampling
+   and retries consume significant time. Classic PODEM has tighter variance on easy faults.
 
 3. **Model inference overhead.** The structural embedding (`struct_emb`) requires a full
    graph feature extraction pass over the circuit before inference begins. For small circuits

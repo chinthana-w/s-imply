@@ -1,0 +1,12 @@
+{
+  "classic_timeouts": 2544,
+  "classic_rescued": 149,
+  "classic_source": "docs/session_reports/20260706_classic10_timeout_ai_on_timeouts/ai_on_classic_timeouts_per_fault.csv",
+  "atalanta_aborted": 19755,
+  "atalanta_rescued": 12787,
+  "atalanta_source": "docs/session_reports/20260716_atalanta_aborted_ai/ai_per_fault.csv",
+  "both_solved": 442,
+  "ai_backtracks_both": 619,
+  "classic_backtracks_both": 1208,
+  "gate_source": "docs/itc99_gate_report.csv"
+}

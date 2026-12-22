@@ -1,0 +1,84 @@
+{
+  "host": "balerion",
+  "device": "cpu",
+  "random_init": true,
+  "label": "RANDOM-INIT",
+  "model_path": "checkpoints/random_init_cpu_profile/best_model.pth",
+  "model": {
+    "model_dim": 512,
+    "encoder_layers": 3,
+    "interaction_layers": 3,
+    "heads": 4
+  },
+  "circuits": [
+    {
+      "bench": "examples/c17.bench",
+      "gates": 23,
+      "faults_timed": 4,
+      "detected": 4,
+      "setup_s": 0.1022,
+      "forward_ms": 5.692,
+      "feature_predict_ms_mean": 3.742,
+      "mean_reconv_pairs": 1.0,
+      "e2e_ms_mean": 18.836,
+      "forward_share_pct": 30.22,
+      "overhead_share_pct": 69.78,
+      "faults_per_hour": 191120.4,
+      "peak_rss_mb": 405.8,
+      "threads": 4
+    },
+    {
+      "bench": "data/bench/ISCAS85/c7552.bench",
+      "gates": 11342,
+      "faults_timed": 4,
+      "detected": 3,
+      "setup_s": 0.0833,
+      "forward_ms": 5.858,
+      "feature_predict_ms_mean": 3.643,
+      "mean_reconv_pairs": 1.0,
+      "e2e_ms_mean": 228.061,
+      "forward_share_pct": 2.57,
+      "overhead_share_pct": 97.43,
+      "faults_per_hour": 15785.3,
+      "peak_rss_mb": 424.6,
+      "threads": 4
+    },
+    {
+      "bench": "data/bench/ITC99/b19.bench",
+      "gates": 231290,
+      "faults_timed": 4,
+      "detected": 4,
+      "setup_s": 0.6173,
+      "forward_ms": 5.768,
+      "feature_predict_ms_mean": 697.36,
+      "mean_reconv_pairs": 82298.0,
+      "e2e_ms_mean": 63634.215,
+      "forward_share_pct": 0.01,
+      "overhead_share_pct": 99.99,
+      "faults_per_hour": 56.6,
+      "peak_rss_mb": 1045.9,
+      "threads": 4
+    }
+  ],
+  "optimizations": {
+    "baseline_forward_ms": 5.684,
+    "threads": [
+      {
+        "threads": 1,
+        "forward_ms": 9.998
+      },
+      {
+        "threads": 2,
+        "forward_ms": 7.15
+      },
+      {
+        "threads": 4,
+        "forward_ms": 5.622
+      }
+    ],
+    "int8_dynamic_linear_ms": null,
+    "int8_error": "int8 dynamic quantization of Linear layers is incompatible with MultiPathTransformer nested-tensor encoder forward: 'function' object has no attribute 'device'",
+    "two_region_sequential_ms": 11.723,
+    "two_region_batched_ms": 7.576
+  }
+}

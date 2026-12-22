@@ -1,0 +1,470 @@
+{
+  "license_notes": {
+    "ISCAS85": "Academic benchmark; mirror Apache-2.0 (ispras/hdl-benchmarks)",
+    "ISCAS89": "Academic benchmark; mirror Apache-2.0 (ispras/hdl-benchmarks)",
+    "ITC99": "EUPL-1.2 (cad-polito-it/I99T)"
+  },
+  "files": [
+    {
+      "suite": "ISCAS85",
+      "name": "c17",
+      "path": "data/bench/ISCAS85/c17.bench",
+      "source": "repo",
+      "sha256": "1206f0bdad304863dff2353c61601ab9280214345a407b4c29350c0d2868781b"
+    },
+    {
+      "suite": "ISCAS85",
+      "name": "c432",
+      "path": "data/bench/ISCAS85/c432.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas85/bench/c432.bench",
+      "sha256": "4da2c4c5bdba581ca26aa235d8748359526e75802b9dc75dff902ef592aaf941"
+    },
+    {
+      "suite": "ISCAS85",
+      "name": "c499",
+      "path": "data/bench/ISCAS85/c499.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas85/bench/c499.bench",
+      "sha256": "06cd272250f46cd2048f68c529c4fad272049826ab95ccfe21a91e49a4fdf110"
+    },
+    {
+      "suite": "ISCAS85",
+      "name": "c880",
+      "path": "data/bench/ISCAS85/c880.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas85/bench/c880.bench",
+      "sha256": "7d34e14e9a7dcc2f27fcbaf329dfed97eaf4a9d982229157e530daf66c0abe86"
+    },
+    {
+      "suite": "ISCAS85",
+      "name": "c1355",
+      "path": "data/bench/ISCAS85/c1355.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas85/bench/c1355.bench",
+      "sha256": "50f98d877addad6d7e0e0fe39bacd4ae8829bfcea3fa606e73e425d296d51032"
+    },
+    {
+      "suite": "ISCAS85",
+      "name": "c1908",
+      "path": "data/bench/ISCAS85/c1908.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas85/bench/c1908.bench",
+      "sha256": "d7002dc6cd9b393cdc5501b727ac911625e2923002a8611bab249a4afbcdb7a3"
+    },
+    {
+      "suite": "ISCAS85",
+      "name": "c2670",
+      "path": "data/bench/ISCAS85/c2670.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas85/bench/c2670.bench",
+      "sha256": "82fd5e9864eb14e3c8607ee288d469450dbfb80557c35ea02a08f347daaed114"
+    },
+    {
+      "suite": "ISCAS85",
+      "name": "c3540",
+      "path": "data/bench/ISCAS85/c3540.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas85/bench/c3540.bench",
+      "sha256": "382cc2e36ccae234eaf1df8478f552d09f21071f2a33195b7fc91d9681db8f47"
+    },
+    {
+      "suite": "ISCAS85",
+      "name": "c5315",
+      "path": "data/bench/ISCAS85/c5315.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas85/bench/c5315.bench",
+      "sha256": "8b44ef3b02a14e3473dd23e932ee0f9cfa3c2e68679a7293fcb0694c657f8a08"
+    },
+    {
+      "suite": "ISCAS85",
+      "name": "c6288",
+      "path": "data/bench/ISCAS85/c6288.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas85/bench/c6288.bench",
+      "sha256": "a8cdc04298965e3d1bf484fef6a1a44de39aaf83b89a70274c99c3ef4b845d98"
+    },
+    {
+      "suite": "ISCAS85",
+      "name": "c7552",
+      "path": "data/bench/ISCAS85/c7552.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas85/bench/c7552.bench",
+      "sha256": "c1d3a1fe6bc89ae98714f449a52146fcc557c91e53547d5f50dfb9001c232799"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s27",
+      "path": "data/bench/iscas89/s27.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s27.bench",
+      "converted": "numeric full-scan",
+      "sha256": "663beb92bf9107aaa07178bbe6efc585b091b1827116792329d376c0db62f4ce"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s298",
+      "path": "data/bench/iscas89/s298.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s298.bench",
+      "converted": "numeric full-scan",
+      "sha256": "e3481adc0e8c2a265a20591c32fb0cdf4c35077cb16424aee851c8b9e28c90d8"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s344",
+      "path": "data/bench/iscas89/s344.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s344.bench",
+      "converted": "numeric full-scan",
+      "sha256": "581cd004fb3704f7b1dbd8cf6771926ef843da553042f134b6b29bfa2cc009e4"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s349",
+      "path": "data/bench/iscas89/s349.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s349.bench",
+      "converted": "numeric full-scan",
+      "sha256": "8831f664f9577a9f6e3fc20ffb12f960285d68cb76406b528c092db2840635dd"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s382",
+      "path": "data/bench/iscas89/s382.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s382.bench",
+      "converted": "numeric full-scan",
+      "sha256": "52767a3a342a83779076ae5301cd75066785ea7b75290e08b3767013de603ff6"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s386",
+      "path": "data/bench/iscas89/s386.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s386.bench",
+      "converted": "numeric full-scan",
+      "sha256": "92518a83263d9707b0b64df594a7e56ee0484c93313ed45d385a70e54995d256"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s400",
+      "path": "data/bench/iscas89/s400.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s400.bench",
+      "converted": "numeric full-scan",
+      "sha256": "3d622dae897aa5066d10bf93c90e220df5d176f6708b9caead0e77a8ffa4e51f"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s444",
+      "path": "data/bench/iscas89/s444.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s444.bench",
+      "converted": "numeric full-scan",
+      "sha256": "c7564a09a98d51cfb1dca4f9c689f6ac49fa0e12bfe6b0ba284a7fdefebca062"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s510",
+      "path": "data/bench/iscas89/s510.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s510.bench",
+      "converted": "numeric full-scan",
+      "sha256": "395c4eb7d819170480bc9896f5d8977cf8b79048dbfafdf9562fba6560fc8ac4"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s526",
+      "path": "data/bench/iscas89/s526.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s526.bench",
+      "converted": "numeric full-scan",
+      "sha256": "3fc3d181d0d2466c1271e30125eb06f3d6627d17b0826628915d86b854e7447b"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s641",
+      "path": "data/bench/iscas89/s641.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s641.bench",
+      "converted": "numeric full-scan",
+      "sha256": "b5420221a156940e644334152aa6fa21c175ed43d522a984525224ebab21cfb6"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s713",
+      "path": "data/bench/iscas89/s713.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s713.bench",
+      "converted": "numeric full-scan",
+      "sha256": "1de249a5b2bfdf5522efca749b1e3953e0e5488d40f5536a6a93d571bcb6ae67"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s820",
+      "path": "data/bench/iscas89/s820.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s820.bench",
+      "converted": "numeric full-scan",
+      "sha256": "85fa8e11dcda8e60051bdf3a6d4b2d6dd2c3fd9d4fea208375358e133614c502"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s832",
+      "path": "data/bench/iscas89/s832.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s832.bench",
+      "converted": "numeric full-scan",
+      "sha256": "5d7dd0a6bf29322c1d807160721227a8961c870babcac81089812ff781bcbc9f"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s953",
+      "path": "data/bench/iscas89/s953.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s953.bench",
+      "converted": "numeric full-scan",
+      "sha256": "d565fada4b4bdc23ee6b0775a86bf7e022d9885440881ded6645b407de19b583"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s1196",
+      "path": "data/bench/iscas89/s1196.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s1196.bench",
+      "converted": "numeric full-scan",
+      "sha256": "a162a56094e239027894c01273e42943239c1a6790f05eb9ddb39bb705e78238"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s1238",
+      "path": "data/bench/iscas89/s1238.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s1238.bench",
+      "converted": "numeric full-scan",
+      "sha256": "de9f843b1316e58c89a08f62a55f3aea9e0e8b8236d312cde4434bd7b7c7be61"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s1423",
+      "path": "data/bench/iscas89/s1423.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s1423.bench",
+      "converted": "numeric full-scan",
+      "sha256": "964f4f87ebce650822d5f2234651e63cc73026d0c36a2130249a007efc8cceba"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s1488",
+      "path": "data/bench/iscas89/s1488.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s1488.bench",
+      "converted": "numeric full-scan",
+      "sha256": "d640b1c5a71e6fe3e6b28d46624d662ad37f959c00bb621ceac19a2d895d414b"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s1494",
+      "path": "data/bench/iscas89/s1494.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s1494.bench",
+      "converted": "numeric full-scan",
+      "sha256": "14c3d55dbebe7924b25fb2aebf3082ad4285eaea56a194642087097e01e91809"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s5378",
+      "path": "data/bench/iscas89/s5378.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s5378.bench",
+      "converted": "numeric full-scan",
+      "sha256": "b1a2f370dfffc43150f79679f69cd2723d25974e4163c881d9957137ec6ea568"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s9234",
+      "path": "data/bench/iscas89/s9234.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s9234.bench",
+      "converted": "numeric full-scan",
+      "sha256": "8724451c11383e1c096ad0418d14d2a326f28878d4cbf6daaf35332d3b3646c0"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s13207",
+      "path": "data/bench/iscas89/s13207.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s13207.bench",
+      "converted": "numeric full-scan",
+      "sha256": "fc952a4b8d717488ff33cf398c9e3aad2195ca00515990afa1386719e17a6fd1"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s15850",
+      "path": "data/bench/iscas89/s15850.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s15850.bench",
+      "converted": "numeric full-scan",
+      "sha256": "2adf5b844af006fb1141580b654e6919e96422cd345d1fc0dfa3c4bd7cad7e7b"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s35932",
+      "path": "data/bench/iscas89/s35932.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s35932.bench",
+      "converted": "numeric full-scan",
+      "sha256": "c12d27c16c39f47e6259a699bce0a1494cdbd3b02c6813b59e7d84a3727c59f0"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s38417",
+      "path": "data/bench/iscas89/s38417.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s38417.bench",
+      "converted": "numeric full-scan",
+      "sha256": "5338fbe7fad88d90d9498b0fac00d7cb84af72e62d8ab6a2b88dd33a4f02e777"
+    },
+    {
+      "suite": "ISCAS89",
+      "name": "s38584",
+      "path": "data/bench/iscas89/s38584.bench",
+      "source": "https://raw.githubusercontent.com/ispras/hdl-benchmarks/master/iscas89/bench/s38584.bench",
+      "converted": "numeric full-scan",
+      "sha256": "3869c9e9c062e5582e3622c5e27d3f75e4507d81129e9cf58cef74bdd4d1d050"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b01",
+      "path": "data/bench/ITC99/b01.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b01/b01_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "92510e37c44332ded26a5accb4e8f3a5b0f9099d42a935b4b6f32be922ffdb93"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b02",
+      "path": "data/bench/ITC99/b02.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b02/b02_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "b4ff23ad4879a8532d2e1a77aabf3f36fcf1651fa78b7454fe036f1e8c698b14"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b03",
+      "path": "data/bench/ITC99/b03.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b03/b03_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "5171037ca0425349a3f8c3fd2db188e0a6aa451f6b0443b75c1cad94f98489d5"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b04",
+      "path": "data/bench/ITC99/b04.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b04/b04_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "7dfd6079797451fd2d9911c3c42487aa09061e2fb7f8984104cf3b7b1848524f"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b05",
+      "path": "data/bench/ITC99/b05.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b05/b05_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "e2fe2d3f840fccc96f78f8dd8c76e8aab7b407797dd7b1b4931517a629ef0e95"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b06",
+      "path": "data/bench/ITC99/b06.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b06/b06_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "2ea47f84961e09a3326b2bd6b836b41da519f0c1c0052a6f371dc92df64ffa4b"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b07",
+      "path": "data/bench/ITC99/b07.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b07/b07_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "7eeb90e64a0ba4225f597f5c3225cc99d5f06d12bdd953657d3898898d330304"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b08",
+      "path": "data/bench/ITC99/b08.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b08/b08_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "52402539c777ef6ded5b9fd2457a1d89639197b7946002c0b5011278a5ff8e93"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b09",
+      "path": "data/bench/ITC99/b09.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b09/b09_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "c8b1888a70a5682f16a501a83ba12f9aea14da1cc2277fa1e91f1edfd1d61f64"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b10",
+      "path": "data/bench/ITC99/b10.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b10/b10_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "02dcdeac2471b21985fe2ae32fde5564a5c23982a6c9af360fc04d1b905719bc"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b11",
+      "path": "data/bench/ITC99/b11.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b11/b11_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "ea8adf65099e581eb01474c4d21dcffd49827518ec94b57df871120df1909c19"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b12",
+      "path": "data/bench/ITC99/b12.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b12/b12_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "0b0e6f966bed6438b4a66f1a4880d1b1eedc12de2d06448fd517f6b17952b875"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b13",
+      "path": "data/bench/ITC99/b13.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b13/b13_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "5b8be8ee31e8ae05b8844bed58ed4f04554b6eb3cae20e35f3f7446adb6e0211"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b14",
+      "path": "data/bench/ITC99/b14.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b14/b14_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "9f1c7dd95fef26138cc524aa470b8de14c71077229c181b1dcff4dd9bd085b7f"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b15",
+      "path": "data/bench/ITC99/b15.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b15/b15_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "cc7f7d7013d91ca3ff42c4c580f7ff62ecec8a9da86927b215c371b99c0c50d7"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b17",
+      "path": "data/bench/ITC99/b17.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b17/b17_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "db42a112057cf9b610e79eff9e6e77a0e0ae3c024f697dbf9cd522249c54683a"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b18",
+      "path": "data/bench/ITC99/b18.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b18/b18_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "5d809d89ee33fddc07c0f8bb44f4d97c5085669add437bd0beb6d4c1738fe52d"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b19",
+      "path": "data/bench/ITC99/b19.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b19/b19_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "7c9afda5923c583064eabcaba8eda6448ffd471f36b944a36ada2d88fa8d54f3"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b20",
+      "path": "data/bench/ITC99/b20.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b20/b20_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "a6ee4565ae0086996e1f3c7ba6b3033f042d2a1703b436d496f677ab1ae4ede3"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b21",
+      "path": "data/bench/ITC99/b21.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b21/b21_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "0030e65ec21a32870c200383297b4647ddac018f942ed3921fef9c575febf869"
+    },
+    {
+      "suite": "ITC99",
+      "name": "b22",
+      "path": "data/bench/ITC99/b22.bench",
+      "source": "https://raw.githubusercontent.com/cad-polito-it/I99T/master/i99t/b22/b22_C.bench",
+      "converted": "numeric combinational (_C)",
+      "sha256": "2348570b4fc8d85a89f94a5da83a6db9b8936185107371e42a298338ae4614ad"
+    }
+  ]
+}

@@ -58,7 +58,19 @@ def normalize(source: Path, destination: Path) -> dict:
     referenced = {fanin for _, _, fanins in combinational for fanin in fanins}
     undefined = sorted(referenced - defined)
     if undefined:
-        raise ValueError(f"undefined signals in {source}: {undefined[:20]}")
+        # Some public ISCAS89 netlists reference clock/enable nets that are
+        # neither declared inputs nor driven by a gate. Treat them as extra
+        # primary inputs so the combinational conversion can proceed.
+        for name in undefined:
+            if name not in scan_inputs:
+                scan_inputs.append(name)
+        names = []
+        names.extend(scan_inputs)
+        names.extend(scan_outputs)
+        for lhs, _, fanins in combinational:
+            names.append(lhs)
+            names.extend(fanins)
+        mapping = {name: index for index, name in enumerate(_unique(names), start=1)}
 
     lines = [
         f"# Numeric full-scan conversion of {source}",

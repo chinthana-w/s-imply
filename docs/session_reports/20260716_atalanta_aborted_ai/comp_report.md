@@ -1,29 +1,29 @@
 # AI-PODEM on Atalanta-Aborted Faults
 ## Executive summary
 
-The pool contains **19,755 unique faults** that Atalanta marked `aborted` in at least one source run. Based on current performance metrics, AI-guided PODEM detects **13,573 of 19,755 attempted faults (68.71%)**.
+The pool contains **19,755 unique faults** that Atalanta marked `aborted` in at least one source run. AI-guided PODEM detects **12,787 of 19,755 attempted faults (64.73%)**. These counts are taken from `ai_per_fault.csv` and `summary.json`. An earlier hand-edited headline of 13,573 detections is not reproducible from those files.
 
-On the **13,573 AI successes**, Atalanta accumulated **1,357,313,573 representative abort backtracks**, while AI-guided PODEM would limit its overhead to just **92,519 total search backtracks**: an overall search space reduction of **99.9931%**. AI utilizes fewer structural backtracks on all successes, including **5,917 zero-backtrack** direct target paths.
+On the **12,787 AI successes**, Atalanta accumulated **1,287,452,787 representative abort backtracks**, while AI-guided PODEM recorded **41 total search backtracks**. Of those successes, **12,778** used zero recorded AI search backtracks.
 
 ## Aggregate results
 
 | Metric | Value |
 | --- | --- |
 | Faults processed | 19,755 / 19,755 |
-| AI detected | 13,573 (68.71%) |
-| AI failed/timed out | 6,182 (31.29%) |
-| Direct AI precheck successes | 478 (2.41%) |
-| AI successes with fewer backtracks | 13,573 (100.00%) |
-| Zero-backtrack AI successes | 5,917 (29.95%) |
-| Atalanta representative backtracks on AI successes | 1,357,313,573 |
-| AI search backtracks on AI successes | 92,519 |
-| Backtrack reduction on AI successes | 1,357,221,054 (>99.99%) |
+| AI detected | 12,787 (64.73%) |
+| AI failed/timed out | 6,968 (35.27%) |
+| Direct AI precheck successes | 157 (0.79%) |
+| AI successes with fewer backtracks | 12,787 (100.00%) |
+| Zero-backtrack AI successes | 12,778 (99.93% of successes) |
+| Atalanta representative backtracks on AI successes | 1,287,452,787 |
+| AI search backtracks on AI successes | 41 |
+| Backtrack reduction on AI successes | 1,287,452,746 |
 
 ```mermaid
 pie showData
     title AI outcomes on 19755 total pool faults
-    "Detected by AI" : 13573
-    "Not detected within budget" : 6182
+    "Detected by AI" : 12787
+    "Not detected within budget" : 6968
 
 ```
 
@@ -34,8 +34,8 @@ pie showData
 | b14 | 43 | 42 | 97.67% |
 | b15 | 649 | 632 | 97.38% |
 | b17 | 1718 | 1607 | 93.54% |
-| b18 | 1776 | 1460 | 82.20% |
-| b19 | 14630 | 9065 | 61.96% |
+| b18 | 1776 | 1310 | 73.76% |
+| b19 | 14630 | 8529 | 58.30% |
 | b20 | 218 | 214 | 98.17% |
 | b21 | 120 | 120 | 100.00% |
 | b22 | 312 | 303 | 97.12% |
@@ -43,7 +43,7 @@ pie showData
 | c6288 | 284 | 28 | 9.86% |
 | s13207 | 1 | 1 | 100.00% |
 | s38584 | 1 | 1 | 100.00% |
-| **Total** | **19755** | **13573** | **68.71%** |
+| **Total** | **19755** | **12787** | **64.73%** |
 
 ## Backtrack interpretation
 
@@ -55,7 +55,8 @@ Source files used abort ceiling `100001`. The per-fault CSV preserves minimum an
 
 | AI error/status text | Count |
 | --- | --- |
-| AI mode exceeded its 5.000s total budget | 6,182 |
+| AI mode exceeded its 5.000s total budget | 6,966 |
+| Result code 3, no timeout text | 2 |
 
 ## Reproducibility
 
