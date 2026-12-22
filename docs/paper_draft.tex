@@ -15,7 +15,7 @@
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 \begin{document}
 
-\title{S-Imply: Back Implication Prediction in ATPG using Multi-Path Attention}
+\title{S-Imply: A Rescue Heuristic for Hard ATPG Faults using Multi-Path Attention}
 
 \author{\IEEEauthorblockN{1\textsuperscript{st} Chinthana Wimalasuriya}
    \IEEEauthorblockA{\textit{School of Electrical, Computer}\\\textit{and Biomedical Engineering}\\\textit{Southern Illinois University}\\Carbondale, IL, USA\\chinthana.w@siu.edu}
@@ -27,7 +27,7 @@
 \maketitle
 
 \begin{abstract}
-   Automatic Test Pattern Generation (ATPG) relies heavily on iterative branch-and-bound techniques to justify structural fault conditions within digital logic circuits. Reconvergent fanout topologies present a persistent challenge, engendering structural logic conflicts that necessitate exhaustive backtracking. We propose S-Imply, an end-to-end differentiable framework for back implication prediction combining structural and functional embeddings with a Multi-Path Transformer architecture. Our approach explicitly models the local re-convergent regions to dynamically resolve justification constraints across interacting branches without relying on generic sparse rewards. Employing a policy-gradient-style curriculum utilizing the Gumbel-Softmax estimator, the model achieves a deterministic, learned proxy of Boolean Satisfiability (SAT) over subset circuit topologies.
+   Automatic Test Pattern Generation (ATPG) relies on iterative branch-and-bound search to justify structural fault conditions. Reconvergent fanout topologies remain a persistent source of conflicts and backtracking. We present S-Imply as a rescue heuristic, not a standalone replacement for classic PODEM or Atalanta. Classic search is given a fixed budget; S-Imply is invoked only on the a priori timeout or abort subset. A Multi-Path Transformer scores local reconvergent regions and proposes justification assignments that the simulator still accepts or rejects. On the retained ITC99 b17 classic-timeout pool, AI-PODEM recovered 149 of 2,544 classic 10~s timeouts (5.86\%). On the retained Atalanta-aborted pool, AI-PODEM recovered 12,787 of 19,755 faults (64.73\%). On a 546-fault ITC99 b17 slice where both solvers succeeded, search backtracks fell from 1,208 to 619.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -39,7 +39,21 @@ Modern Very Large Scale Integration (VLSI) testing mandates rigorous and highly 
 
 Addressing these topologies inherently resembles subset Boolean Satisfiability (SAT) \cite{marques1999grasp}, prompting the exploration of machine learning heuristics to bypass the combinatorial explosion. While classical deep learning struggles with deterministic Boolean constraint compliance, recent advances in Graph Neural Networks (GNNs) offer high-fidelity structural logic embeddings (e.g., DeepGate) \cite{deepgate}. Yet, monolithic generative approaches frequently fail to resolve interdependent multi-path constraints.
 
-In this paper, we introduce S-Imply (Structural Implication), a differentiable framework specifically architected to target and predict logically consistent Boolean assignments for localized reconvergent subsets. Instead of sparse Reinforcement Learning (RL) rewards, we enforce logical constraint adherence via an end-to-end differentiable loss framework mapping edge-wise gate satisfiability directly back to policy gradients via the Gumbel-Softmax estimator \cite{jang2016categorical}. S-Imply acts as an AI-guided heuristic oracle intimately integrated into a novel recursive structure solver that guarantees dynamic path validation bounding for complex ATPG environments.
+In this paper, we introduce S-Imply (Structural Implication) as a rescue heuristic for faults that classic ATPG abandons. The differentiable Multi-Path Transformer predicts logically consistent Boolean assignments for localized reconvergent subsets. Instead of sparse Reinforcement Learning (RL) rewards, we enforce logical constraint adherence via an end-to-end differentiable loss framework mapping edge-wise gate satisfiability directly back to policy gradients via the Gumbel-Softmax estimator \cite{jang2016categorical}. Classic PODEM or Atalanta remains the primary engine. S-Imply is invoked on the a priori hard-fault subset and never replaces simulator validation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/architecture_rescue_flow.pdf}
+\caption{S-Imply rescue flow. Classic ATPG runs first. AI-PODEM is applied only to the a priori timeout or abort subset, and the simulator accepts or rejects every candidate pattern.}
+\label{fig:architecture}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/lrr_example.pdf}
+\caption{Local reconvergent region example: a stem fanout, two reconvergent paths, and one exit line.}
+\label{fig:lrr}
+\end{figure}
 
 \section{Related Work}
 
@@ -278,19 +292,16 @@ Traditional PODEM justification in a circuit with $N$ gates and $D$ decision dep
 While the pre-processing structure identification takes $O(V+E)$, the neural-assisted step reduces the effective backtracking depth $D$ by a factor proportional to the number of LRRs resolved successfully. For a circuit with $k$ identified LRRs, each of average logic depth $\Delta d$, the search space contracts from $2^D$ to $2^{D - \Delta d \cdot k}$, providing an exponential speedup in the limit of dense, deep reconvergent logic. Pair-topology results are persisted to disk after the first run, amortising the $O(V+E)$ BFS cost over all subsequent ATPG invocations on the same circuit.
 
 \section{Experimental Results}
-In this section, we evaluate the performance of S-Imply against classical algorithms. First, we present a head-to-head comparison between AI-guided PODEM and classic PODEM on a subset of the ITC99 benchmark suite. Second, we evaluate the efficacy of the proposed model on a large pool of faults that were aborted by the classical ATPG tool Atalanta.
+The evaluation claim is rescue, not replacement. Classic PODEM or Atalanta is run first. S-Imply is scored on the a priori hard-fault subset that the classic engine timed out or aborted. All numbers below are copied from retained CSV/JSON files. A 10~s versus 5~s ITC99 tandem table in the repository is not used: the 10~s classic column records 19.33\% coverage and the 5~s classic column records 96.69\% because the parser dropped fanout edges until the AI solver rebuilt them. That inversion is documented in \texttt{docs/discrepancy\_reconciliation.md}.
 
-\subsection{Evaluation on ITC99 Benchmarks}
-We evaluated S-Imply on the ITC99 $b17$ gate-level fault list using a deterministically selected 10\% sample comprising 6,445 faults. We compare the AI-Guided PODEM against Classic PODEM under identical search constraints, utilizing a 30-second timeout and a limit of 5,000 backtracks.
+\subsection{Rescue of classic PODEM timeouts}
+On a 10,000-fault ITC99 $b17$ reconvergent pool, classic PODEM with a 10~s budget detected 7,448 faults and timed out on 2,544. AI-PODEM was then run only on those 2,544 timeouts and detected 149 of them (5.86\%). Combined coverage rose from 74.48\% to 75.97\%. Source: \texttt{docs/session\_reports/20260706\_classic10\_timeout\_ai\_on\_timeouts/ai\_on\_classic\_timeouts\_per\_fault.csv} and \texttt{merged\_summary.json}.
 
-On a representative head-to-head segment of 546 faults, Classic PODEM successfully detected 457 faults (83.7\% coverage), while AI-Guided PODEM detected 444 faults (81.3\% coverage). This corresponds to a relative coverage of 97.2\% compared to the reference classic solver, confirming that S-Imply maintains high coverage while utilizing non-exhaustive heuristic search.
-
-Table~\ref{tab:itc99_efficiency} summarizes the efficiency metrics for both solvers. S-Imply achieves a 2.4$\times$ overall speedup in total wall time. This acceleration is particularly pronounced on failed and untestable faults, where the classic solver exhausts the entire 30-second timeout, whereas AI-Guided PODEM fails fast (averaging 8.76 seconds) due to early identification of unsatisfiable assignments. Furthermore, on faults solved by both solvers, S-Imply reduces the total number of backtracks from 1,208 to 619, representing a 48.8\% reduction.
-
-Notably, 313 out of the 546 faults (57.3\%) were resolved entirely in the structural pre-check phase. For these cases, S-Imply generated a circuit-consistent assignment in a single neural forward pass, achieving zero-backtrack, zero-PODEM-search direct detection.
+\subsection{Head-to-head ITC99 $b17$ slice}
+A separate 546-fault resume segment of the ITC99 $b17$ 10\% gate list is retained in \texttt{docs/itc99\_gate\_report.csv}. Classic PODEM used a 30~s timeout; the JSON records an AI timeout of 5~s. Classic PODEM detected 457 faults (83.7\%); AI-PODEM detected 444 (81.3\%). AI wall time on this slice was 5,950.13~s versus 3,227.52~s for classic PODEM, so this slice is not a speedup result. On the 442 faults solved by both methods, backtracks fell from 1,208 to 619 (48.8\%). 313 of 546 faults were marked as activation-precheck successes.
 
 \begin{table}[htbp]
-\caption{ATPG Efficiency Comparison on ITC99 $b17$ Faults}
+\caption{ITC99 $b17$ 546-fault slice from \texttt{docs/itc99\_gate\_report.csv}}
 \begin{center}
 \begin{tabular}{|l|c|c|}
 \hline
@@ -298,10 +309,10 @@ Notably, 313 out of the 546 faults (57.3\%) were resolved entirely in the struct
 \hline
 Faults Attempted & 546 & 546 \\
 Faults Detected & 444 (81.3\%) & 457 (83.7\%) \\
-Mean Time (Success) & 0.97 s & 1.21 s \\
-Mean Time (Failure) & 8.76 s & 30.00 s \\
-Total Wall Time & 1,322 s & 3,228 s \\
-Total Backtracks (Success) & 619 & 1,208 \\
+Mean Time (Success) & 4.12 s & 1.21 s \\
+Mean Time (Failure) & 40.39 s & 30.03 s \\
+Total Wall Time & 5,950.13 s & 3,227.52 s \\
+Total Backtracks (both solved) & 619 & 1,208 \\
 \hline
 \end{tabular}
 \label{tab:itc99_efficiency}
@@ -319,7 +330,14 @@ To analyze the contribution of the reconvergence reasoning, we partition the poo
     \item \textbf{Non-Reconvergent Cohort}: 9,868 faults with no reconvergent path pairs in the target gate's fan-in cone. S-Imply successfully detected \textbf{6,888 faults (69.80\%)} in this cohort by resolving downstream propagation conflicts.
 \end{enumerate}
 
-On the 12,787 successful detections, Atalanta had accumulated a total of 1.287 billion representative abort backtracks (mean of 100,684 backtracks per fault). In contrast, S-Imply required a total of \textbf{only 41 search backtracks} across all successes (mean of 0.0032), yielding a search space reduction of \textbf{99.9999\%}. Table~\ref{tab:atalanta_aborted} details the per-circuit performance across the benchmark suite.
+On the 12,787 successful detections, Atalanta had accumulated a total of 1.287 billion representative abort backtracks (mean of 100,684 backtracks per fault). In contrast, S-Imply required a total of \textbf{only 41 search backtracks} across all successes (mean of 0.0032), yielding a search space reduction of \textbf{99.9999\%}. Table~\ref{tab:atalanta_aborted} details the per-circuit performance across the benchmark suite. Figure~\ref{fig:rescue} plots the two verified rescue rates.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/rescue_rates.pdf}
+\caption{Rescue rates computed from retained CSV files: 149/2,544 classic 10~s timeouts and 12,787/19,755 Atalanta-aborted faults.}
+\label{fig:rescue}
+\end{figure}
 
 \begin{table}[htbp]
 \caption{S-Imply Performance on Atalanta-Aborted Fault Pool}
@@ -347,7 +365,7 @@ Others & 5 & 2 & 40.00\% \\
 \end{table}
 
 \section{Conclusion}
-We have presented S-Imply, a topological graph prediction approach to address the reconvergent fanout problem in ATPG environments. Leveraging multi-path attention models, the policy generates robust deterministic bounding structures scaling natively in multi-constraint validation regimes without relying on strict, fully-annotated logical datasets.
+We have presented S-Imply as a rescue heuristic for ATPG faults that classic PODEM or Atalanta abandon. Multi-path attention proposes reconvergent-region assignments; the simulator remains the acceptance test. The retained evidence is incremental recovery on a priori hard-fault subsets, together with fewer backtracks on faults both engines solve.
 
 \begin{thebibliography}{00}
    \bibitem{goel1981implicit} P. Goel, ``An Implicit Enumeration Algorithm to Generate Tests for Combinational Logic Circuits,'' \emph{IEEE Transactions on Computers}, vol. C-30, no. 3, pp. 215--222, Mar. 1981.

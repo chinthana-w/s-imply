@@ -236,8 +236,10 @@ Prefer the JSON summary next to a session when a markdown file in the same
 folder prints different totals. Known cases:
 
 - `docs/session_reports/20260716_atalanta_aborted_ai/summary.json` records
-  12,787 / 19,755 AI detections. `comp_report.md` in that directory records
-  13,573 / 19,755.
+  12,787 / 19,755 AI detections. `comp_report.md` now matches that JSON.
+- `docs/session_reports/20260706_classic10_timeout_ai_on_timeouts/` CSV/JSON
+  record 149 / 2,544 AI rescues. The older markdown headline of 649 is not
+  used.
 - `docs/session_reports/20260713_itc99_all_tandem/summary.json` matches
   `detailed_report.md` (9,669 / 10,000 tandem union, 5 s / 5 s).
   `docs/tandem_coverage_report.md` describes a different budget (20 s / 10 s)

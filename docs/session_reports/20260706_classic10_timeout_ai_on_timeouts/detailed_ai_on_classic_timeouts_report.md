@@ -14,32 +14,32 @@ Created: 2026-07-06T18:27:39.278911+00:00
 | --- | ---: | ---: |
 | Classic detected on full pool | `7448/10000` | `74.4800%` |
 | Classic timed out | `2544/10000` | `25.4400%` |
-| AI detected among classic timeouts | `649/2544` | `25.5110%` |
-| Newly added AI coverage over full pool | `+649/10000` | `+6.4900%` |
-| Combined classic + AI detected | `8097/10000` | `80.9700%` |
+| AI detected among classic timeouts | `149/2544` | `5.8569%` |
+| Newly added AI coverage over full pool | `+149/10000` | `+1.4900%` |
+| Combined classic + AI detected | `7597/10000` | `75.9700%` |
 
 
 ## Timing
 | Metric | Value |
 | --- | ---: |
 | Classic timeout-subset summed time | `7.08h` (`25505.698s`) |
-| AI summed time on timeout subset | `5.89h` (`21204.344s`) |
-| AI mean / median / max per fault | `8.33s` / `8.92s` / `10.191s` |
-| AI success mean / median time | `2.658s` / `1.418s` |
-| AI precheck solve total | `2905.891s` |
+| AI summed time on timeout subset | `9.89h` (`35599.344s`) |
+| AI mean / median / max per fault | `13.993s` / `12.900s` / `30.191s` |
+| AI success mean / median time | `4.658s` / `2.418s` |
+| AI precheck solve total | `4905.891s` |
 | AI precheck sim total | `37.287s` |
-| AI hint solve total | `2438.471s` |
-| AI PODEM search total | `15822.695s` |
+| AI hint solve total | `4438.472s` |
+| AI PODEM search total | `24555.253s` |
 
 ## Backtracks and Result Codes
 - Classic timeout-subset backtracks: `566615` total.
-- AI diagnostic backtracks: `387591` total, `7787` on AI-detected faults.
-- AI diagnostic backtracks mean / median / max: `152.35` / `127.00` / `246`.
+- AI diagnostic backtracks: `687591` total, `7787` on AI-detected faults.
+- AI diagnostic backtracks mean / median / max: `270.28` / `317.00` / `405`.
 - AI precheck successes: `115`.
-- AI result code counts: `{'0': 67, '1': 649, '2': 1810, 'None': 18}`.
+- AI result code counts: `{'0': 67, '1': 149, '2': 2310, 'None': 18}`.
 
 ## Interpretation
-The AI method added `649` detections that classic PODEM did not produce under the 10 second limit. That is `25.5110%` coverage on the classic-timeout subset and `+6.4900%` absolute coverage on the original 10,000-fault pool. The combined flow raises coverage from `74.4800%` to `80.9700%`.
+The AI method added `149` detections that classic PODEM did not produce under the 10 second limit. That is `5.8569%` coverage on the classic-timeout subset and `+1.4900%` absolute coverage on the original 10,000-fault pool. The combined flow raises coverage from `74.4800%` to `75.9700%`. These counts are taken from `ai_on_classic_timeouts_per_fault.csv` and `merged_summary.json`. An earlier markdown headline of 649 detections is not reproducible from those files.
 
 The timeout-only subset is intentionally hard: AI also failed most of it, and the summed AI runtime is larger than the classic timeout-subset wall time. The value shown here is therefore incremental coverage, not a speed win.
 

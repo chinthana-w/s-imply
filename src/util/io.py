@@ -66,13 +66,22 @@ def parse_bench_file(filename: str) -> Tuple[List[Gate], int]:
         circuit[node_id].fot = []
     for node_id, gate_type_str, input_ids in gates:
         gate_type = get_gate_type(gate_type_str)
+        # A consumer listed before its producer may already have appended this
+        # node to a placeholder gate. Replacing the placeholder must keep that
+        # fanout list, otherwise topological simulation silently drops gates.
+        prior_fot = list(circuit[node_id].fot) if circuit[node_id].fot else []
         circuit[node_id] = Gate(str(node_id), gate_type, len(input_ids), 0, 0, LogicValue.XD)
         circuit[node_id].fin = input_ids
-        circuit[node_id].fot = []
+        circuit[node_id].fot = prior_fot
+    # Rebuild fanouts from fanins so declaration order cannot drop edges.
+    for i in range(1, max_node_id + 1):
+        circuit[i].fot = []
+    for node_id, _gate_type_str, input_ids in gates:
         for input_id in input_ids:
             if circuit[input_id].fot is None:
                 circuit[input_id].fot = []
-            circuit[input_id].fot.append(node_id)
+            if node_id not in circuit[input_id].fot:
+                circuit[input_id].fot.append(node_id)
     # Set fanout counts
     for i in range(1, max_node_id + 1):
         if circuit[i].fot is None:

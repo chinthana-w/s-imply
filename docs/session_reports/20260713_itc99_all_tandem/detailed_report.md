@@ -6,6 +6,8 @@ This benchmark evaluates **10,000 identical faults** in two controlled phases. T
 
 The equal-budget tandem solved **9,669/10,000 (96.69%)**. AI uniquely solved **0** faults that classic did not solve in its equal 5-second budget, adding **0.00% absolute coverage**. On faults solved by both, AI was the faster successful path for **415** faults.
 
+The 10-second classic baseline solved **1,933/10,000 (19.33%)**. That inversion is a parser fanout bug, not a timeout effect. See `docs/discrepancy_reconciliation.md`. The 10 s and 5 s classic columns are not a valid budget comparison.
+
 ## Experimental design
 
 ```mermaid
